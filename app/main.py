@@ -13,7 +13,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .checks import check
 from .claude_cli import CliError
-from .generate import TEMPLATES, backend, generate
+from .generate import TEMPLATES, backend, generate, progress
 
 ROOT = Path(__file__).resolve().parent.parent
 DRAFTS = ROOT / "drafts"
@@ -74,7 +74,10 @@ def api_generate(body: GenerateRequest):
         try:
             for event in generate(body.article, body.template):
                 if event["type"] == "done":
+                    yield json.dumps(progress("check", "skills.md 금지 표현·실명·분량·CVE 형식 점검 중"), ensure_ascii=False) + "\n"
                     event["issues"] = check(event["draft"], body.template)
+                    found = len(event["issues"])
+                    yield json.dumps(progress("check", f"점검 완료: {found}건 발견" if found else "점검 완료: 문제 없음"), ensure_ascii=False) + "\n"
                 yield json.dumps(event, ensure_ascii=False) + "\n"
         except anthropic.AuthenticationError:
             yield error_line("API 인증에 실패했습니다. API 키 또는 로그인을 확인하세요.")

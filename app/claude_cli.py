@@ -7,9 +7,7 @@ import os
 import shutil
 import subprocess
 
-from .generate import ROOT, split_output
-
-TOOL_LABEL = {"WebSearch": "웹 검색 중", "WebFetch": "출처 확인 중"}
+from .generate import DRAFT_MARK, ROOT, progress, short, split_output, tool_progress
 TIMEOUT = 900  # 초
 
 
@@ -24,7 +22,7 @@ def find_claude():
     return path
 
 
-def generate_cli(prompt):
+def generate_cli(prompt, urls=()):
     env = dict(os.environ)
     # API 키가 남아 있으면 Claude Code가 플랜 대신 API로 과금하므로 하위 프로세스에서 제거합니다.
     for key in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
@@ -35,7 +33,7 @@ def generate_cli(prompt):
     "--output-format", "stream-json", "--verbose",
     "--allowedTools", "WebSearch", "WebFetch",
     ]
-    yield {"type": "status", "message": "Claude Code 시작 중"}
+    yield progress(None, "Claude Code 실행 (claude-sonnet-5-5, 플랜 사용량)")
     process = subprocess.Popen(
         command, cwd=ROOT, env=env,
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -53,15 +51,26 @@ def generate_cli(prompt):
                 event = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if event.get("type") == "assistant":
+            kind = event.get("type")
+            if kind == "assistant":
                 for block in event.get("message", {}).get("content", []):
-                    if block.get("type") == "tool_use":
+                    btype = block.get("type")
+                    if btype == "tool_use":
                         name = block.get("name")
                         search += name == "WebSearch"
                         fetch += name == "WebFetch"
-                        yield {"type": "status", "message": TOOL_LABEL.get(name, "자료 정리 중")}
-                    elif block.get("type") == "text":
-                        yield {"type": "status", "message": "원고 작성 중"}
+                        yield tool_progress(name, block.get("input"), urls)
+                    elif btype == "thinking" and block.get("thinking"):
+                        yield progress(None, f"검토: {short(block['thinking'])}")
+                    elif btype == "text" and block.get("text", "").strip():
+                        if DRAFT_MARK in block["text"]:
+                            yield progress("write", "출처 확인을 마치고 원고 본문 작성 완료")
+                        else:
+                            yield progress(None, f"메모: {short(block['text'])}")
+            elif kind == "user":
+                for block in event.get("message", {}).get("content", []):
+                    if isinstance(block, dict) and block.get("type") == "tool_result" and block.get("is_error"):
+                        yield progress(None, f"도구 오류: {short(block.get('content', ''), 100)}")
             elif event.get("type") == "result":
                 result = event
         process.wait(timeout=TIMEOUT)
@@ -82,4 +91,5 @@ def generate_cli(prompt):
         "search": search, "fetch": fetch,
     }
     draft, memo = split_output(result.get("result", ""))
+    yield progress("write", f"원고 {len(draft):,}자 완성 · 검색 {search}회, 조회 {fetch}회")
     yield {"type": "done", "draft": draft, "memo": memo, "usage": usage, "warning": "", "backend": "cli"}

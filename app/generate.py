@@ -62,12 +62,48 @@ def split_output(text):
     return draft.strip(), memo.strip()
 
 
-def describe_tool_blocks(content):
-    for block in content:
-        if block.type in ("web_search_tool_result", "web_fetch_tool_result"):
-            code = getattr(block.content, "error_code", None)
-            if code:
-                yield f"도구 오류: {code}"
+def progress(step, detail):
+    """화면 체크리스트용 이벤트. step: input|verify|write|check|save, None이면 현재 단계 유지."""
+    return {"type": "progress", "step": step, "detail": detail}
+
+
+def short(text, limit=140):
+    text = " ".join(str(text).split())
+    return text if len(text) <= limit else text[:limit] + "…"
+
+
+def article_urls(article):
+    urls = re.findall(r"https?://\S+", article)
+    return urls if urls and not re.sub(r"https?://\S+", "", article).strip() else []
+
+
+def tool_progress(name, tool_input, urls):
+    """웹 검색·조회 호출을 단계와 설명으로 바꿉니다. API와 Claude Code 이름을 모두 받습니다."""
+    tool_input = tool_input or {}
+    if name in ("web_search", "WebSearch"):
+        return progress("verify", f"검색: {short(tool_input.get('query', ''))}")
+    if name in ("web_fetch", "WebFetch"):
+        url = tool_input.get("url", "")
+        if url in urls:
+            return progress("input", f"기사 읽기: {url}")
+        return progress("verify", f"출처 조회: {url}")
+    return progress(None, f"도구 사용: {name}")
+
+
+def block_progress(block, urls):
+    """API 응답의 완성된 블록 하나를 진행 이벤트로 바꿉니다."""
+    kind = block.type
+    if kind == "server_tool_use":
+        yield tool_progress(block.name, block.input, urls)
+    elif kind in ("web_search_tool_result", "web_fetch_tool_result"):
+        code = getattr(block.content, "error_code", None)
+        if code:
+            yield progress(None, f"도구 오류: {code}")
+        elif kind == "web_search_tool_result" and isinstance(block.content, list):
+            titles = ", ".join(short(r.title, 40) for r in block.content[:3] if getattr(r, "title", None))
+            yield progress(None, f"검색 결과 {len(block.content)}건" + (f": {titles}" if titles else ""))
+    elif kind == "thinking" and block.thinking:
+        yield progress(None, f"검토: {short(block.thinking)}")
 
 
 def system_text():
@@ -75,8 +111,8 @@ def system_text():
 
 
 def user_text(article, template):
-    urls = re.findall(r"https?://\S+", article)
-    if urls and not re.sub(r"https?://\S+", "", article).strip():
+    urls = article_urls(article)
+    if urls:
         # 링크만 입력된 경우: 모델이 웹 조회로 원문을 직접 읽습니다.
         source = "아래 링크의 기사를 웹 조회(web_fetch/WebFetch)로 직접 읽고 원문으로 삼으세요. 열리지 않으면 검증 메모에 밝히고 웹 검색으로 같은 기사를 찾으세요.\n<article_urls>\n" + "\n".join(urls) + "\n</article_urls>"
     else:
@@ -93,44 +129,52 @@ def backend():
 
 
 def generate(article, template):
+    urls = article_urls(article)
+    if urls:
+        yield progress("input", f"기사 링크 {len(urls)}개 접수 · 템플릿 {TEMPLATES[template]}")
+    else:
+        yield progress("input", f"기사 본문 {len(article):,}자 접수 · 템플릿 {TEMPLATES[template]}")
     if backend() == "cli":
         from .claude_cli import generate_cli
-        yield from generate_cli(system_text() + "\n\n---\n\n" + user_text(article, template))
+        yield from generate_cli(system_text() + "\n\n---\n\n" + user_text(article, template), urls)
         return
-    yield from generate_api(article, template)
+    yield from generate_api(article, template, urls)
 
 
-def generate_api(article, template):
+def generate_api(article, template, urls):
     system = [{"type": "text", "text": system_text(), "cache_control": {"type": "ephemeral"}}]
     messages = [{"role": "user", "content": user_text(article, template)}]
     usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "search": 0, "fetch": 0}
     texts = []
     extra = {}
     client = anthropic.Anthropic()
+    yield progress(None, f"Claude API 호출 ({MODEL})")
+    writing = False
 
     for _ in range(MAX_ROUNDS):
+        buffer = ""
         with client.beta.messages.stream(
             model=MODEL,
             max_tokens=32000,
             system=system,
             messages=messages,
             tools=TOOLS,
-            thinking={"type": "adaptive"},
+            thinking={"type": "adaptive", "display": "summarized"},
             output_config={"effort": "high"},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
             **extra,
         ) as stream:
             for event in stream:
-                if event.type != "content_block_start":
-                    continue
-                kind = event.content_block.type
-                if kind == "server_tool_use":
-                    name = event.content_block.name
-                    label = {"web_search": "웹 검색 중", "web_fetch": "출처 확인 중"}.get(name, "자료 정리 중")
-                    yield {"type": "status", "message": label}
-                elif kind == "text":
-                    yield {"type": "status", "message": "원고 작성 중"}
+                if event.type == "content_block_stop":
+                    block = getattr(event, "content_block", None)
+                    if block is not None:
+                        yield from block_progress(block, urls)
+                elif event.type == "content_block_delta" and event.delta.type == "text_delta" and not writing:
+                    buffer += event.delta.text
+                    if DRAFT_MARK in buffer:
+                        writing = True
+                        yield progress("write", "출처 확인을 마치고 원고 본문 작성 중")
             response = stream.get_final_message()
 
         u = response.usage
@@ -141,12 +185,11 @@ def generate_api(article, template):
         if u.server_tool_use:
             usage["search"] += u.server_tool_use.web_search_requests or 0
             usage["fetch"] += getattr(u.server_tool_use, "web_fetch_requests", 0) or 0
-        for message in describe_tool_blocks(response.content):
-            yield {"type": "status", "message": message}
         texts.extend(b.text for b in response.content if b.type == "text")
 
         if response.stop_reason != "pause_turn":
             break
+        yield progress(None, "긴 작업이라 이어서 진행")
         messages.append({"role": "assistant", "content": response.content})
         if response.container:
             extra["container"] = response.container.id
@@ -155,6 +198,7 @@ def generate_api(article, template):
         yield {"type": "error", "message": "모델이 요청을 거절했습니다.", "usage": usage}
         return
     draft, memo = split_output("".join(texts))
+    yield progress("write", f"원고 {len(draft):,}자 완성 · 검색 {usage['search']}회, 조회 {usage['fetch']}회")
     warning = ""
     if response.stop_reason != "end_turn":
         warning = f"응답이 끝까지 생성되지 않았습니다({response.stop_reason})."

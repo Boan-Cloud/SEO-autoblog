@@ -60,6 +60,32 @@
   #issues { margin: 0; padding-left: 18px; font-size: 13px; }
   #issues li { margin-bottom: 4px; }
   pre { white-space: pre-wrap; background: #f7f8fa; border: 1px solid var(--line); border-radius: 4px; padding: 12px; margin: 0; font-size: 12.5px; min-height: 60px; }
+  .steps { display: flex; gap: 0; margin: 0 0 14px; padding: 0; list-style: none; }
+  .steps li { flex: 1; position: relative; text-align: center; font-size: 12.5px; color: var(--muted); padding-top: 34px; }
+  .steps li::before {
+    content: attr(data-n); position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 26px; height: 26px; line-height: 24px; border-radius: 50%; border: 2px solid #c4cbd6;
+    background: #fff; font-weight: 700; z-index: 1;
+  }
+  .steps li::after { content: ""; position: absolute; top: 12px; left: -50%; width: 100%; height: 2px; background: #dfe3ea; }
+  .steps li:first-child::after { display: none; }
+  .steps li.active { color: var(--text); font-weight: 700; }
+  .steps li.active::before { border-color: var(--gold); color: var(--navy); background: #fff7e0; animation: pulse 1.2s infinite; }
+  .steps li.done { color: var(--text); }
+  .steps li.done::before { content: "✓"; border-color: var(--navy); background: var(--navy); color: var(--gold); }
+  .steps li.done::after, .steps li.active::after { background: var(--navy); }
+  .steps li.fail::before { content: "!"; border-color: #c0392b; background: #c0392b; color: #fff; }
+  .steps li small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(246,183,42,.25); } }
+  #log {
+    list-style: none; margin: 0; padding: 10px 12px; max-height: 240px; overflow-y: auto;
+    background: var(--navy); border-radius: 4px; font: 12.5px/1.7 Consolas, "Malgun Gothic", monospace; color: #d4dbe7;
+  }
+  #log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #log .t { color: #7d8aa3; margin-right: 8px; }
+  #log .s { color: var(--gold); margin-right: 8px; }
+  #log li.err { color: #ff8a80; }
+  #log:empty::before { content: "원고 생성을 누르면 Claude의 작업이 여기에 실시간으로 표시됩니다."; color: #7d8aa3; }
   footer { color: var(--muted); font-size: 12px; padding: 8px 0 24px; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } nav { display: none; } }
 </style>
@@ -92,6 +118,18 @@
       <button id="generate" class="btn accent">원고 생성</button>
       <span id="status"></span>
     </div>
+  </section>
+
+  <section class="card">
+    <h3>진행 상황</h3>
+    <ol class="steps" id="steps">
+      <li data-n="1" data-step="input">기사 입력<small>링크·본문 읽기</small></li>
+      <li data-n="2" data-step="verify">1차 출처 검증<small>벤더·NVD·KISA 대조</small></li>
+      <li data-n="3" data-step="write">원고 작성<small>skills.md 템플릿</small></li>
+      <li data-n="4" data-step="check">작성 규칙 점검<small>금지 표현·실명·분량</small></li>
+      <li data-n="5" data-step="save">저장<small>drafts 폴더</small></li>
+    </ol>
+    <ul id="log"></ul>
   </section>
 
   <section class="card">
@@ -150,10 +188,65 @@ async function loadList() {
   }));
 }
 
+const STEPS = ["input", "verify", "write", "check", "save"];
+const STEP_NAME = { input: "기사", verify: "검증", write: "작성", check: "점검", save: "저장" };
+let current = null;
+let started = 0;
+
+function setStep(step) {
+  if (!step) return;
+  const index = STEPS.indexOf(step);
+  if (index < STEPS.indexOf(current)) return;  // 뒤 단계에서 앞 단계 이벤트가 오면 표시는 유지
+  current = step;
+  document.querySelectorAll("#steps li").forEach((li, i) => {
+    li.classList.toggle("done", i < index);
+    li.classList.toggle("active", i === index);
+    li.classList.remove("fail");
+  });
+}
+
+function finishStep(step) {
+  const li = document.querySelector(`#steps li[data-step="${step}"]`);
+  li.classList.remove("active");
+  li.classList.add("done");
+}
+
+function resetSteps() {
+  current = null;
+  document.querySelectorAll("#steps li").forEach(li => li.className = "");
+  $("log").replaceChildren();
+}
+
+function log(text, step, isError) {
+  const li = document.createElement("li");
+  const sec = started ? Math.round((Date.now() - started) / 1000) : 0;
+  li.append(
+    Object.assign(document.createElement("span"), { className: "t", textContent: `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}` }),
+    Object.assign(document.createElement("span"), { className: "s", textContent: `[${STEP_NAME[step || current] || "-"}]` }),
+    text,
+  );
+  li.title = text;
+  if (isError) li.className = "err";
+  $("log").append(li);
+  $("log").scrollTop = $("log").scrollHeight;
+  $("status").textContent = text;
+}
+
 function handle(event) {
-  if (event.type === "status") $("status").textContent = event.message;
-  if (event.type === "error") $("status").textContent = event.message;
+  if (event.type === "progress") {
+    setStep(event.step);
+    log(event.detail, event.step);
+  }
+  if (event.type === "error") {
+    log(event.message, null, true);
+    const li = document.querySelector(`#steps li[data-step="${current || "input"}"]`);
+    li.classList.remove("active");
+    li.classList.add("fail");
+  }
   if (event.type === "done") {
+    finishStep("check");
+    setStep("save");
+    log("원고를 확인하고 저장 버튼을 누르세요.", "save");
     $("draft").value = event.draft;
     $("name").value = new Date().toLocaleDateString("sv-SE") + "-draft.md";
     const u = event.usage;
@@ -167,7 +260,10 @@ function handle(event) {
 $("generate").onclick = async () => {
   if ($("draft").value && !confirm("원고 칸의 내용을 새 결과로 바꿉니다. 계속할까요?")) return;
   $("generate").disabled = true;
-  $("status").textContent = "시작하는 중";
+  resetSteps();
+  started = Date.now();
+  setStep("input");
+  log("요청 전송", "input");
   try {
     const res = await fetch("/api/generate", {
       method: "POST", headers,
@@ -188,7 +284,7 @@ $("generate").onclick = async () => {
       lines.filter(Boolean).forEach(line => handle(JSON.parse(line)));
     }
   } catch (e) {
-    $("status").textContent = e.message;
+    handle({ type: "error", message: e.message });
   }
   $("generate").disabled = false;
 };
@@ -203,6 +299,10 @@ $("save").onclick = async () => {
       await call("/api/drafts", { ...body, overwrite: true });
     }
     $("status").textContent = "저장했습니다.";
+    if (current === "save") {
+      finishStep("save");
+      log(`drafts/${body.name} 저장 완료`, "save");
+    }
     await loadList();
   } catch (e) {
     $("status").textContent = e.message;
