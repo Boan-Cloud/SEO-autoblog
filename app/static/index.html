@@ -67,7 +67,7 @@
 <body>
 <header>
   <img src="/logo.png" alt="BOANCLOUD">
-  <div class="sys"><b>보안 콘텐츠 작성 시스템</b><span class="badge">INTERNAL</span></div>
+  <div class="sys"><b>보안 콘텐츠 작성 시스템</b><span class="badge" id="backend">INTERNAL</span></div>
 </header>
 <div class="layout">
 <nav>
@@ -81,8 +81,8 @@
   </div>
 
   <section class="card">
-    <h3>원문 기사</h3>
-    <textarea id="article" placeholder="보안 뉴스 기사나 권고문 내용을 붙여넣으세요."></textarea>
+    <h3>원문 기사 링크</h3>
+    <textarea id="article" placeholder="기사 링크(URL)를 넣으세요. 여러 개면 한 줄에 하나씩.&#10;링크가 열리지 않는 기사는 본문을 그대로 붙여넣어도 됩니다."></textarea>
     <div class="row">
       <select id="template">
         <option value="news_b">보안 뉴스: 신규 CVE 대응형</option>
@@ -175,7 +175,7 @@ $("generate").onclick = async () => {
     });
     if (!res.ok) {
       const data = await res.json();
-      throw new Error(typeof data.detail === "string" ? data.detail : "기사는 20자 이상 50,000자 이하로 넣어 주세요.");
+      throw new Error(typeof data.detail === "string" ? data.detail : "기사 링크나 본문을 10자 이상 50,000자 이하로 넣어 주세요.");
     }
     const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
     let buffer = "";
@@ -217,6 +217,7 @@ $("copy").onclick = async () => {
 $("recheck").onclick = async () => showIssues(await call("/api/check", { text: $("draft").value, template: $("template").value }));
 
 loadList();
+call("/api/backend").then(b => { $("backend").textContent = b.label; });
 </script>
 </body>
 </html>

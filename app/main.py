@@ -12,7 +12,8 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .checks import check
-from .generate import TEMPLATES, generate
+from .claude_cli import CliError
+from .generate import TEMPLATES, backend, generate
 
 ROOT = Path(__file__).resolve().parent.parent
 DRAFTS = ROOT / "drafts"
@@ -31,7 +32,7 @@ def own_page(x_autoblog: str = Header(default="")):
 
 
 class GenerateRequest(BaseModel):
-    article: str = Field(min_length=20, max_length=50000)
+    article: str = Field(min_length=10, max_length=50000)
     template: str
 
 
@@ -85,6 +86,8 @@ def api_generate(body: GenerateRequest):
             yield error_line(f"API 오류({e.status_code}): {e.message}")
         except anthropic.APIConnectionError:
             yield error_line("API에 연결하지 못했습니다. 네트워크를 확인하세요.")
+        except CliError as e:
+            yield error_line(str(e))
         except Exception as e:
             logging.exception("generate failed")
             yield error_line(f"생성 실패: {e}")
@@ -96,6 +99,13 @@ def api_generate(body: GenerateRequest):
 
 def error_line(message):
     return json.dumps({"type": "error", "message": message}, ensure_ascii=False) + "\n"
+
+
+@app.get("/api/backend", dependencies=[Depends(own_page)])
+def api_backend():
+    if backend() == "cli":
+        return {"backend": "cli", "label": "Claude Code 플랜 사용량"}
+    return {"backend": "api", "label": "Claude API 키 (Console 청구)"}
 
 
 @app.post("/api/check", dependencies=[Depends(own_page)])
