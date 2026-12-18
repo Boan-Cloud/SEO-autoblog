@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# 비밀값 (API 키 등)
+.env
+.env.*
+
+# 개인 설정
+.claude/settings.local.json
+
+# 로그, OS·편집기 파일
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

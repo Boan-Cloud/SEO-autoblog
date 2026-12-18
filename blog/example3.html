@@ -1,0 +1,159 @@
+<!-- _BLOG_CONTENTS_HEADER_TAIL -->
+    <!-- SE_DOC_HEADER_END -->
+    <div class="se-main-container">
+                <div class="se-component se-text se-l-default" id="SE-3a555983-3048-4fa1-b4d4-68a4d683c306">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align-left " style="line-height:1.8;" id="SE-fbe5fa4e-0d0a-4f61-a1b1-e8bae56177c2"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs-fs15 se-ff-nanumbarungothic  se-style-unset " id="SE-f382ca1e-e446-4306-a8d4-68783ad46c12"> 안녕하세요, (주)보안클라우드입니다. 오늘 포스팅에서는 소프트웨어 보안약점 기준 49개 항목 중 &quot;DNS lookup에 의존한 보안결정&quot;이라는 항목에 대해 말씀드릴까 합니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-default" id="SE-88ef5f6b-a205-42d0-8288-b44d19a8b2d3">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-default">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="line-height:1.8;" id="SE-af90ae2e-faf8-4893-9b7a-0ae3590af4fc"><span style="color:#0d0d0d;" class="se-fs-fs15 se-ff-   " id="SE-20c346e8-14be-4eba-adeb-c25447875c5a"><i>공격자가 DNS 엔트리를 속일 수 있으므로 도메인명에 의존해서 보안결정(인증 및 접근 통제 등)을 하지 않아야 한다.</i></span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="line-height:1.8;" id="SE-5475f4ab-4557-473d-9350-d9f5db695be7"><span style="color:#0d0d0d;" class="se-fs-fs15 se-ff-   " id="SE-2d71d98a-66a5-4214-aa33-f94aba10df1a"><i>만약, 로컬 DNS 서버의 캐시가 공격자에 의해 오염된 상황이라면, 사용자와 특정 서버 간의 네트워크 트래픽이 공격자를 경유하도록 할 수도 있다.</i></span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="line-height:1.8;" id="SE-a0c4ac62-384c-444a-b37e-5905fd9afe0d"><span style="color:#0d0d0d;" class="se-fs-fs15 se-ff-   " id="SE-6374eadd-195d-443d-869e-c9e9ce0f9df2"><i>또한, 공격자가 마치 동일 도메인에 속한 서버인 것처럼 위장할 수도 있다.</i></span></p><!-- } SE-TEXT --></div>
+                                <div class="se-module se-module-text se-cite"><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-f853be65-9549-4e30-b1d7-c0f9f7cec88d"><span style="" class="se-fs- se-ff-   " id="SE-46d3bddb-9ce8-44b2-a7b4-b24461937657">소프트웨어 개발보안가이드(2021), 한국인터넷진흥원</span></p></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-e7a81331-c62e-4570-a312-e904450fefec">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-94f94101-a9a0-48a1-853b-5228b826edd1"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-b0545a57-0a5d-4923-bf51-1a3edef0f42a">※ DNS lookup : DNS을 사용하여 도메인 이름을 IP 주소로 변환하거나, IP 주소를 도메인 이름으로 변환하는 과정을 말합니다. 이 과정은 인터넷에서 컴퓨터나 다른 장치들이 서로를 식별하고 통신할 수 있도록 도와주는 중요한 기능입니다.</span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-3b3e2392-63a2-466f-9993-015741f80453"><span style="color:#0d0d0d;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-7dcf7d30-700c-4a48-b699-e3329acb1622">​</span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-1e814fe7-768e-477a-b41d-52268c6509a7"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-a927e3c3-fc12-4df9-915e-f62850b3d097"> 소프트웨어 개발에서 보안은 절대 어그러지지 않는 것이 중요합니다. 그중에서도 DNS lookup에 의존한 보안 결정은 자주 간과되는 문제 중 하나입니다. 개발과정에서 도메인 이름을 기반으로 인증, 접근 제어 등 보안 결정을 내리는 것이 일반적인 관행이기 때문입니다.</span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-603ae13d-6d84-4574-addf-8e71843beed3"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-a616a1a9-fb12-4057-8073-779e3a5ee19e"> 이번 포스팅에서는 DNS lookup에 의존한 보안결정에 대해 알아보고 취약한</span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs-fs15 se-ff-system  se-style-unset " id="SE-68515a98-4918-4d71-9c96-039116173fb0"> </span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs-fs15 se-ff-nanumbarungothic  se-style-unset " id="SE-dd5c093d-0639-4622-9b09-55aac6258b01">코드 예제와 이를 방지하기 위한 안전한 코드 작성 방법을 살펴보려고 합니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-75759df6-ac88-4190-b90b-2a315f385b5a">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-50690fe1-d9ca-4a0e-9d06-528ac8fe8fc0"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-23f5ac87-b3d9-48b2-93c8-f666dd22c134">DNS lookup에 의존한 보안결정 이란?</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-10f194a6-8c71-4183-aa1c-96086706abb7">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><ul class="se-text-list se-text-list-type-bullet-disc"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-76d99d57-7c09-4cdb-be8e-8a44eacc6158"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-42491036-56c0-4b5f-a134-a7dd054a8c32">소프트웨어 개발에서 DNS lookup은 네트워크 통신에 필수적입니다. 이를 통해 도메인 이름을 IP 주소로 변환하여 통신을 수행합니다. DNS lookup에 의존한 보안 결정은 도메인 이름을 기반으로 보안 결정을 내리는 것을 의미합니다. 하지만 DNS lookup에 의존하는 보안 결정은 예상치 못한 문제를 야기할 수 있습니다. 예를 들어, 악의적인 DNS 서버를 통해 중요한 정보를 빼내거나, 사용자를 다른 사이트로 리다이렉션할 수 있습니다.</span></p></li></ul><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-270e4539-29f9-47c5-9c55-cda03ddce51e">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c8ea48cd-41fc-4c98-8153-ae5e1461e707"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-5247cf4b-128f-4f76-8447-742d410ad3eb">공격 메커니즘</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-8c84a6fa-e1eb-4c7d-94f4-8ece448f074e">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-e47cd132-b8f3-41b0-bae2-c874c257dbd8"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-64ba25a2-3b4f-4ca9-ab23-4d37874e82fe"> DNS lookup에 의존한 보안 결정은 다음과 같은 공격에 취약합니다.</span></p><ol class="se-text-list se-text-list-type-decimal"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c44d9201-f6c0-4974-91ed-8eeb3909c907"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-66b31502-6555-4582-95b6-7f8e1e644949">DNS 스푸핑 : 공격자는 DNS 요청에 대한 위조된 응답을 보내어 사용자들을 속이는 것을 목표로 합니다. 이를 통해 공격자는 사용자의 트래픽을 가로채거나 중간에서 정보를 탈취할 수 있습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-780ba8d5-b2bc-4b2a-8fa0-ff585103b655"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-079c73b2-243a-4a57-bdbf-42890586ba1b">DNS 캐시 포이즈닝 : 공격자는 DNS 서버의 캐시를 변조하여 특정 도메인과 매핑된 IP를 조작합니다. 이를 통해 사용자를 악성 사이트로 리다이렉션 할 수 있습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-d2f1ed01-5e25-4935-8014-78d275b0d8fb"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-9081a173-c980-4cb6-929f-edb84f1cb79b">중간자 공격 : 공격자는 DNS 트래픽을 가로채어 중간에서 조작하는 것을 목표로 합니다. 이를 통해 공격자는 사용자와 목적지 사이에 위치하여 통신을 조작하고 정보를 탈취할 수 있습니다.</span></p></li></ol><ul class="se-text-list se-text-list-type-bullet-disc"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-0c3e0103-2ed8-401a-ab3c-f00715102800"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-9118ebe6-deb1-414e-92e1-4f233d4f11fb">이렇게 다양한 공격은 DNS lookup에 의존하여 네트워크 통신을 수행하는 애플리케이션에 영향을 미칩니다. 따라서 DNS 보안 결정을 내릴 때 이러한 공격 메커니즘을 고려하여 안전한 방법으로 네트워크 통신을 구축하는 것이 중요합니다.</span></p></li></ul><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-586d1c43-b577-4cd7-b2b2-afea1338c801">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-f71f0cf8-43bc-4bd0-a121-0c0d26fc6854"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-e0eb0126-58d8-4fcb-b51b-dd85e1240b66">취약한 웹 애플리케이션의 예</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-code se-l-code_black" id="SE-65f07b7f-5136-4722-a43b-cfd1bcafa342">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-code se-l-code_black">
+                            <div class="se-module se-module-code se-fs-fs13">
+                                <div class="se-code-source">
+                                    <div class="__se_code_view language-javascript">    public static void main(String[] args) {
+  1    String domainName &#x3D; &quot;example.com&quot;;
+
+  2    InetAddress ipAddress &#x3D; InetAddress.getByName(domainName);
+       System.out.println(&quot;IP Address for &quot; + domainName + &quot;: &quot; + ipAddress);
+   }</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script type="text/data" class="__se_module_data" data-module='{"type":"v2_code", "id" : "SE-65f07b7f-5136-4722-a43b-cfd1bcafa342"}'></script>
+                </div>                <div class="se-component se-text se-l-default" id="SE-72f1f5ca-6127-4012-b25d-312c5a1842a1">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><ul class="se-text-list se-text-list-type-bullet-disc"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-ad126c79-d9a3-4643-8fce-126142f1bce3"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-fca25f86-9b33-4a15-88db-92fb337cecf6">1 : DNS lookup을 수행할 도메인 이름을 예시를 위하여 지정하였습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c636cefc-65a6-45ce-8595-831a522ba50f"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-67ec840b-bfa5-443d-8e6f-b92bc0acafc8">2 : example.com 도메인 이름에 대한 IP 주소를 가져옵니다. 이 과정이 DNS lookup 과정입니다. 이 조회 과정에서 중간자 공격이나 DNS 캐시 독점과 같은 공격에 취약합니다. 공격자가 DNS 응답을 가로채거나 변조하여 악성 IP 주소를 반환하면, 사용자는 해당 IP 주소로 리다이렉션 될 수 있습니다.</span></p></li></ul><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-cb591ec7-d5da-48e6-9d35-6ac7686b0845">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-80dc9806-4dae-4f15-a3a6-96e925eea18f"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-d28b537e-444c-402b-afb3-345330dd4d84">시큐어코딩 적용 방법</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-code se-l-code_black" id="SE-15e1b7ac-6d19-4e8e-b085-155d98608977">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-code se-l-code_black">
+                            <div class="se-module se-module-code se-fs-fs13">
+                                <div class="se-code-source">
+                                    <div class="__se_code_view language-javascript">    public static void main(String[] args) {
+  1     String domainName &#x3D; &quot;example.com&quot;;
+  2     String dnsServer &#x3D; &quot;8.8.8.8&quot;; //Public DNS
+
+        try {
+            InetAddress ipAddress &#x3D; InetAddress.getByName(domainName);
+            System.out.println(&quot;IP : &quot; + ipAddress);
+  3     } catch (UnknownHostException e) {
+            try {
+  5             InetAddress ipAddress &#x3D; InetAddress.getByName(domainName, InetAddress.getByName(dnsServer));
+                System.out.println(&quot;IP : &quot; + ipAddress);
+  6         } catch (UnknownHostException ex) {
+                System.err.println(&quot;Unable to find IP address for &quot; + domainName);
+                ex.printStackTrace();
+            }
+        }
+    }</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script type="text/data" class="__se_module_data" data-module='{"type":"v2_code", "id" : "SE-15e1b7ac-6d19-4e8e-b085-155d98608977"}'></script>
+                </div>                <div class="se-component se-text se-l-default" id="SE-35e6c165-48da-4058-bed5-7d00a782548d">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><ul class="se-text-list se-text-list-type-bullet-disc"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-63d08c1d-7924-4098-b761-b3eadfad0bad"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-103a12a4-91a8-4d60-9e55-c8af9d112d49">1 : DNS lookup을 수행할 도메인 이름을 예시를 위하여 지정하였습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-beb1c9f4-3fd5-4b87-ba2d-0eb5f513b415"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-7ed15742-67c2-4695-83a5-e04988fe4d1d">2 : 안전한 DNS 서버로 사용할 IP 주소를 지정합니다.(8.8.8.8은 구글입니다.)</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-6e28faf4-7692-4cd1-b90c-7ec7bd2d1761"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-7d11d15c-c050-45bc-a43f-ea7b2c574cc3">3, 6 : UnkownHostException 예외를 발생시킵니다. 이는 잘못된 호스트 이름, 네트워크 연결 문제, DNS 서버 문제가 발생하는 경우 발생합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-0040bb05-5943-4a6d-b821-7fa8d139b5f7"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-bceb8717-01fd-45da-ad9d-35aa6e890862">5 : 안전한 DNS를 사용하여 도메인 이름에 대한 IP 주소를 가져옵니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-1bf10059-8f33-4d99-875b-e5f00deb2bde"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-fed243c0-f508-4a6b-8c11-751ff2fa419c">안전한 Public DNS를 사용하여 조회를 하면 기존 DNS 서버로부터 IP 주소를 가져오는 것에 실패할 경우, 안전한 DNS 서버를 이용해 안전하게 DNS를 조회를 할 수 있고, 안전한 DNS 서버로 알려져 있기 때문에 DNS 포이즈닝이나 DNS 스푸핑과 같은 공격으로부터 보호할 수 있습니다.</span></p></li></ul><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-48fb0eb9-3475-4a57-a2bd-c7a66f5d9b2b"><span style="color:#0d0d0d;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-33a28fb2-a8e1-427d-94a6-af8bfddbccef">​</span></p><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-537c2039-1c76-41ce-a988-bbd38d40c16c"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-273fcc1d-d680-41ca-8f7f-edb6eb0a3c74"> DNS lookup에 의존한 보안결정을 방지하기 위한 방법은 다음과 같은 방법들도 있습니다.</span></p><ul class="se-text-list se-text-list-type-bullet-disc"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-a21247a1-d731-40e9-8f01-0e0190d5760d"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-47ac9c5a-6fb9-4767-89e3-602e842949e3"><b>IP 주소를 직접 사용</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-5e5e6f6c-bd15-4c97-829a-b64c9bcb0796"> : DNS lookup을 피하기 위해 목적지 서버의 IP 주소를 직접 사용할 수 있습니다. 다만, 이 방법은 IP 주소가 변경될 경우 코드를 계속 수정하기에 유지 보수에 어려움을 줄 수 있습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-43e43ff4-53d6-4c07-a23d-db22c05d65c1"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-3b4cb082-da1e-4b37-93a7-3703d3da3f44"><b>DNNSEC</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-6109a881-4f27-49e1-9991-87e70b7df213"> : DNSSEC은 DNS 데이터의 무결성을 보호하기 위한 보안 프로토콜입니다. DNSSEC을 활용하면 DNS 데이터가 조작되지 않았음을 검증할 수 있습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-8e69fe17-c33b-4455-af56-966624375340"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-93fe4791-2edf-4505-8e32-496af3a6b748"><b>SSL/TLS</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-cc448349-f68e-4cc6-b14a-fa7e977dbcc0"> : SSL 또는 TLS를 사용하여 네트워크 통신을 암호화할 수 있습니다. 이를 통해 중간자 공격과 같은 위협으로부터 데이터를 보호할 수 있습니다.</span></p></li></ul><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-horizontalLine se-l-line1" id="SE-abdb6dea-7358-41ec-a5ce-f66a0c31d466">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-horizontalLine se-l-line1 se-section-align-">
+                            <div class="se-module se-module-horizontalLine">
+                                <hr class="se-hr" />
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-text se-l-default" id="SE-908b95d1-0dd4-4a3b-bfd2-2ab0efa7ce6f">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-cea74ea0-9b9c-43f4-80c7-abfc288a76b9"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-7f80f0eb-c6c2-43b3-9c59-c649148fedea"> 오늘 포스팅에서는 가이드의 마지막 분류인 API 오용에서 DNS lookup에 의존한 보안결정에 대해 이야기하고 보안에 미치는 영향과 그 대응책에 대해 알아보았습니다. 다음 포스팅에서는 소프트웨어 개발보안 마지막 항목인 &quot;취약한 API 사용&quot;으로 찾아오겠습니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>    </div>
+</div>
+						</div>

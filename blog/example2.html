@@ -1,0 +1,204 @@
+<!-- _BLOG_CONTENTS_HEADER_TAIL -->
+    <!-- SE_DOC_HEADER_END -->
+    <div class="se-main-container">
+                <div class="se-component se-text se-l-default" id="SE-3a555983-3048-4fa1-b4d4-68a4d683c306">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align-left " style="line-height:1.8;" id="SE-fbe5fa4e-0d0a-4f61-a1b1-e8bae56177c2"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs-fs15 se-ff-nanumbarungothic  se-style-unset " id="SE-f382ca1e-e446-4306-a8d4-68783ad46c12"> 안녕하세요, (주)보안클라우드입니다. 오늘 포스팅에서는 소프트웨어 보안약점 기준 49개 항목 중 &quot;취약한 API 사용&quot;이라는 항목에 대해 말씀드릴까 합니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-default" id="SE-88ef5f6b-a205-42d0-8288-b44d19a8b2d3">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-default">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="line-height:1.8;" id="SE-af90ae2e-faf8-4893-9b7a-0ae3590af4fc"><span style="color:#0d0d0d;" class="se-fs-fs15 se-ff-   " id="SE-20c346e8-14be-4eba-adeb-c25447875c5a"><i>취약한 API는 보안상 금지된 함수이거나, 부주의하게 사용될 가능성이 많은 API를 의미한다. </i></span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="line-height:1.8;" id="SE-61e0f69d-814a-49b0-a5ee-5c072c13015b"><span style="color:#0d0d0d;" class="se-fs-fs15 se-ff-   " id="SE-b92b5099-134d-4d11-a074-82120978376b"><i>이들 범주의 API에 대해 확인하지 않고 사용할 때 보안 문제를 발생시킬 수 있다. </i></span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="line-height:1.8;" id="SE-811032f8-32c2-42e1-b98f-93a77e2b52f7"><span style="color:#0d0d0d;" class="se-fs-fs15 se-ff-   " id="SE-26d78530-b3a3-4bd2-8f8f-a84547245932"><i>금지된 API의 대표적인 예로는 스트링 자료와 관련된 gets(), strcat(),strcpy(),strncat(),strncpy(),sprintf() 등이 있다. </i></span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="line-height:1.8;" id="SE-4ebe1baf-027c-4638-817a-4a05e130f84f"><span style="color:#0d0d0d;" class="se-fs-fs15 se-ff-   " id="SE-01fd1f59-42ab-4395-910b-97ef9bb390d5"><i>또한 보안상 문제가 없다 하더라도 잘못된 방식으로 함수를 사용할 때도 역시 보안 문제를 발생시킬 수 있다.</i></span></p><!-- } SE-TEXT --></div>
+                                <div class="se-module se-module-text se-cite"><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-f853be65-9549-4e30-b1d7-c0f9f7cec88d"><span style="" class="se-fs- se-ff-   " id="SE-46d3bddb-9ce8-44b2-a7b4-b24461937657">소프트웨어 개발보안가이드(2021), 한국인터넷진흥원</span></p></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-image se-l-default" id="SE-82e47319-6083-4c02-922a-ebe013b7c1f9">
+                    <div class="se-component-content se-component-content-fit">
+                        <div class="se-section se-section-image se-l-default se-section-align-" >
+                                <div class="se-module se-module-image" style="">
+                                    <a href="#" class="se-module-image-link __se_image_link __se_link" style="" onclick="return false;" data-linktype="img" data-linkdata='{"id" : "SE-82e47319-6083-4c02-922a-ebe013b7c1f9", "src" : "https://postfiles.pstatic.net/MjAyNDA0MTJfNDUg/MDAxNzEyODgyNDA1NDgx.PZi-GXAUjtba65OTmIXECKH0bUD1SESZ4-AD3iVG0-Eg.COmzQ3SA1ii58Y86V1K7bKyagB8xNlZ5052ByPOo8l8g.JPEG/OWASP-top-10-2023.jpg", "originalWidth" : "900", "originalHeight" : "410", "linkUse" : "false", "link" : ""}'>
+                                        <img src="https://postfiles.pstatic.net/MjAyNDA0MTJfNDUg/MDAxNzEyODgyNDA1NDgx.PZi-GXAUjtba65OTmIXECKH0bUD1SESZ4-AD3iVG0-Eg.COmzQ3SA1ii58Y86V1K7bKyagB8xNlZ5052ByPOo8l8g.JPEG/OWASP-top-10-2023.jpg?type=w80_blur" data-lazy-src="https://postfiles.pstatic.net/MjAyNDA0MTJfNDUg/MDAxNzEyODgyNDA1NDgx.PZi-GXAUjtba65OTmIXECKH0bUD1SESZ4-AD3iVG0-Eg.COmzQ3SA1ii58Y86V1K7bKyagB8xNlZ5052ByPOo8l8g.JPEG/OWASP-top-10-2023.jpg?type=w966" data-width="886" data-height="403" alt="" class="se-image-resource" />
+                                    </a>
+                                </div>
+                            <div class="se-module se-module-text se-caption"><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-ffffe7c8-a2c7-487e-900a-8dd0ebe6e1e9"><span style="" class="se-fs- se-ff-   " id="SE-7e735748-ff33-4418-aa5e-8bb124657bca"><a href="https://owasp.org/www-project-api-security/" class="se-link" target="_blank">https://owasp.org/www-project-api-security/</a></span><span style="" class="se-fs- se-ff-   " id="SE-b6c8a48b-7742-4e9a-bb2b-7ec0cf518295"> (출처 : OWASP)</span></p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-92fdfda7-87db-4964-9870-f3bfcd39fb4a">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-8bad8647-0ae2-4032-9c51-43f944f42eef"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-b93a76f8-5a37-499b-93bb-dd5595346dca">※ API(Application Programming Interface) : 소프트웨어 응용 프로그램이 서로 상호 작용할 수 있도록 허용하는 인터페이스입니다. 이는 라이브러리, 프레임워크, 운영체제와 같은 시스템의 부부를 제어할 수 있는 메서드, 함수, 클래스 및 구조가 될 수 있습니다.</span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-3be17500-5e12-4206-9c16-ef34374a7abe"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-4f6d97fc-6281-4920-9a4b-2f56b386a47d"> API는 일반적으로 &quot;기능 제공, 추상화, 상호 운용성, 보안 및 권한 관리&quot; 등의 기능을 수행할 수 있습니다. 하지만 이러한 편의성과 반대로 API 공격 피해가 잇달아 발생하자 OWASP는 2019년을 시작으로 OWASP API Security Top 10을 발표하며 개발자들이 API를 개발하고 구현할 때 고려해야 할 보안 위험을 강조하고 있습니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-75759df6-ac88-4190-b90b-2a315f385b5a">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-50690fe1-d9ca-4a0e-9d06-528ac8fe8fc0"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-23f5ac87-b3d9-48b2-93c8-f666dd22c134">취약한 API 사용이란?</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-10f194a6-8c71-4183-aa1c-96086706abb7">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-56e32051-2ce2-49bb-93ff-ea7330bda921"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-943c05f9-6ff8-4bce-a4c4-e8aee6bbe6f9">  의미 그대로, 애플리케이션에서 사용되는 API가 보안 취약점을 가지고 있거나, 안전하지 않은 방식으로 사용될 때 공격자는 이러한 틈을 이용해 시스템에 접근하거나 데이터를 탈취하는 보안 문제를 초래합니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-270e4539-29f9-47c5-9c55-cda03ddce51e">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c8ea48cd-41fc-4c98-8153-ae5e1461e707"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-5247cf4b-128f-4f76-8447-742d410ad3eb">공격 메커니즘</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-8c84a6fa-e1eb-4c7d-94f4-8ece448f074e">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-44e93fbd-7830-4033-83cd-a4edc7540012"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-8433f6cc-eab2-4ac4-ac18-fd2d329c51cd"> 취약한 API 사용으로 인한 공격 메커니즘은 주로 다음과 같습니다.</span></p><ol class="se-text-list se-text-list-type-decimal"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-b20d6583-915f-4801-bb7d-010047b283e7"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-63014f3b-99f7-4464-8271-4537d998863f"><b>인증 우회</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-a9536147-c401-4264-814d-56954db708c1"> : API가 적절한 인증 없이도 접근할 수 있는 경우 발생할 수 있습니다. 공격자는 인증 절차를 우회하고 시스템에 접근하여 민감한 데이터를 탈취하거나 조작할 수 있습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-971c0a6c-29b0-4687-a8d4-a4867186b07a"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-be2b1ea7-92c8-4ea4-9ebc-99b441342e7a"><b>인가 우회</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-5ba121ab-1eff-49d0-b13b-e204ce1f7322"> : API가 사용자의 권한을 충분히 검증하지 않고도 특정 기능 또는 리소스에 접근할 수 있는 경우 발생합니다. 이를 통해 공격자는 권한이 없는 기능에 접근하여 시스템을 악용할 수 있습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-282cc341-0d2c-4d5d-b2ef-4e366fd0640a"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-bbf2256a-a11a-4ebf-8863-9e4c51af450e"><b>데이터 노출</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-91eb1686-8730-4c16-9521-521cf748dc8d"> : API가 민감한 데이터를 적절하게 보호하지 않은 경우 발생합니다. 공격자는 민감한 정보를 노출시키거나 탈취하여 악용할 수 있습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c43d0648-8cb1-40ac-a09d-2bf82e48b691"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-44ef33fc-318a-4e1b-8b73-c28855b79d1e"><b>DoS 공격</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-c0da768e-915a-4049-82e8-2f80d9c0c397"> : 공격자가 API에 과도한 요청을 보내거나 시스템 리소스를 과부하 시키는 경우 발생합니다. 이를 통해 서비스의 가용성을 저하시키거나 시스템을 다운시킬 수 있습니다.</span></p></li></ol><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-8ced944f-7adc-43d3-b0e6-3ee3630d202e"><span style="color:#0d0d0d;" class="se-fs- se-ff-  se-style-unset " id="SE-c5733c6f-6023-4d65-8911-3bb777eb2ad9">​</span></p><p class="se-text-paragraph se-text-paragraph-align-  se-text-paragraph-drop-cap" style="" id="SE-bddbe7fa-4c9c-47d3-9d03-55e6f199334c"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-1c9b6e76-12e9-44e8-bdac-aca433d552a6"><b><span class="se-drop-cap">사</span>례</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff- se-weight-unset se-style-unset " id="SE-e446d72a-5a4d-45d7-a4af-73e2d2180519">) 2016년 미국의</span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-  se-style-unset " id="SE-a5aa607c-4244-48c7-b210-f2b63b41b3a3"><b> </b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff- se-weight-unset se-style-unset " id="SE-7022ed37-a1dc-4b6a-830f-0ff7bc1f5c9f">한 기업에서는 5천만 명 정도의 개인정보 데이터 유출 사건이 있었습니다. 사건이 일어난 원인으로 취약한 API 사용으로 인해 발생한 것으로 알려졌습니다. 공격자는 기업의 개발자용 GitHub 저장소에 접근하여 인증 정보를 획득하고, 이를 통해 기업의 AWS 계정에 접근하여 데이터를 탈취할 수 있었습니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-586d1c43-b577-4cd7-b2b2-afea1338c801">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-f71f0cf8-43bc-4bd0-a121-0c0d26fc6854"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-e0eb0126-58d8-4fcb-b51b-dd85e1240b66">취약한 웹 애플리케이션의 예</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-code se-l-code_black" id="SE-63a6772f-9426-4858-befa-24f8c2d9860e">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-code se-l-code_black">
+                            <div class="se-module se-module-code se-fs-fs13">
+                                <div class="se-code-source">
+                                    <div class="__se_code_view language-javascript">  1     String userInput &#x3D; &quot;exampleUser&#x27;; DROP TABLE users; --&quot;;
+        
+  2     URL url &#x3D; new URL(&quot;http://example.com/api/userinfo?username&#x3D;&quot; + userInput);
+        HttpURLConnection connection &#x3D; (HttpURLConnection) url.openConnection();
+        connection.setRequestMethod(&quot;GET&quot;);
+       
+  3     BufferedReader in &#x3D; new BufferedReader(new InputStreamReader(connection.getInputStream()));
+        String inputLine;
+  4     StringBuffer response &#x3D; new StringBuffer();
+        while ((inputLine &#x3D; in.readLine()) !&#x3D; null) {
+            response.append(inputLine);
+        }
+}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script type="text/data" class="__se_module_data" data-module='{"type":"v2_code", "id" : "SE-63a6772f-9426-4858-befa-24f8c2d9860e"}'></script>
+                </div>                <div class="se-component se-text se-l-default" id="SE-bfa65672-112c-4cef-b425-cedb362c4ddf">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><ul class="se-text-list se-text-list-type-bullet-disc"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-ad126c79-d9a3-4643-8fce-126142f1bce3"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-fca25f86-9b33-4a15-88db-92fb337cecf6">1 : 사용자 입력을 변수에 할당합니다.(예시를 위해 사용자 입력 대신 문자열로 지정하였습니다.)</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-1cfa0a23-512b-4d26-b1ad-bfacf0e1abcb"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-6fffb4ce-4de4-4278-ba07-aa6aa3af159b">2 : 사용자 입력을 이용해 외부 API에 요청을 보내고 HTTP GET메서드를 사용해 연결합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-e423316e-4544-40ba-b265-94e1ffdeba03"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-9c3de3bb-dee0-4a52-be36-9de61eba7aa9">3 : 외부 API의 응답을 읽기 위해 BufferedReader를 생성합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-d063029e-7612-458f-a9de-532b06214ba0"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-afa5913f-25c1-495b-a17a-ba4af17e39dd">4 : 외부 API의 응답을 저장합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-ed5d459c-2207-4178-8b9d-f490e33bc026"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-b0a2fe35-36e2-4079-b2b5-2a88a0c99eb5">이 코드는 사용자의 입력을 적절하게 검증하지 않고 외부 API를 호출하는 상황입니다. 사용자의 입력을 URL에 연결하여 외부 API로 전달하기 때문에 입력을 적절하게 검증하지 않으면 인젝션 공격과 같은 보안 취약점이 발생할 수 있습니다. 이러한 상황에서는 안전하게 API를 호출하기 위해 사용자의 입력을 적절히 검증하고, 안전하게 API 호출을 수행해야 합니다.</span></p></li></ul><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-cb591ec7-d5da-48e6-9d35-6ac7686b0845">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-80dc9806-4dae-4f15-a3a6-96e925eea18f"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-d28b537e-444c-402b-afb3-345330dd4d84">시큐어코딩 적용 방법</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-code se-l-code_black" id="SE-8ce78eef-fe02-436d-a17e-01f39cf41f1b">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-code se-l-code_black">
+                            <div class="se-module se-module-code se-fs-fs13">
+                                <div class="se-code-source">
+                                    <div class="__se_code_view language-javascript">    public static void main(String[] args) {
+   1    String userInput &#x3D; &quot;exampleUser&quot;;
+        
+        try {
+   2        URL url &#x3D; new URL(&quot;https://example.com/api/userinfo&quot;);
+   3        HttpURLConnection connection &#x3D; (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod(&quot;POST&quot;);
+            connection.setDoOutput(true);
+            
+   4        String postData &#x3D; &quot;username&#x3D;&quot; + URLEncoder.encode(userInput, &quot;UTF-8&quot;);
+   5        try (OutputStream os &#x3D; connection.getOutputStream()) {
+                byte[] input &#x3D; postData.getBytes(&quot;UTF-8&quot;);
+                os.write(input, 0, input.length);
+            }
+    6       try (BufferedReader in &#x3D; new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
+                String inputLine;
+                StringBuffer response &#x3D; new StringBuffer();
+                while ((inputLine &#x3D; in.readLine()) !&#x3D; null) {
+                    response.append(inputLine);
+                }
+                System.out.println(&quot;API 응답: &quot; + response.toString());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script type="text/data" class="__se_module_data" data-module='{"type":"v2_code", "id" : "SE-8ce78eef-fe02-436d-a17e-01f39cf41f1b"}'></script>
+                </div>                <div class="se-component se-text se-l-default" id="SE-0bc192fe-ca1f-4547-b796-c819d31a1fb9">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><ul class="se-text-list se-text-list-type-bullet-disc"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-70331d30-dcf9-4109-a69e-89fda6eee26c"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-c676702c-2018-44db-9e85-485527c74704">1 : 사용자 입력을 변수에 할당합니다.(예시를 위해 문자열로 저장하였습니다.)</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c1878e92-f6e7-490f-86b8-4f84f35bbee1"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-c0a7636d-8658-42f1-853b-bccabf4158ba">2 : 외부 API에 연결하기 위한 URL 객체를 생성합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-e55bcd3f-e0e7-4a8f-bcf9-aea145c7b453"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-2f0c102e-cf47-450a-833f-ea31592073a0">3 : URL 객체를 이용하여 HTTP POST 메서드를 사용해 설정합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-45f426c6-0a23-43db-805c-f82c4f3714e4"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-31ab8e7e-5aa5-4ec3-b82a-4592ce06306f">4 : 사용자 입력을 URL 인코딩하여 POST 데이터를 생성합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-1b1cdd26-01ab-469a-a49c-cc96ec8efd8d"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-45a6b1d4-bc72-41d6-8f6e-a8e494115d8e">5 : POST 데이터를 바이트 배열로 변환하고 출력 스트림을 이용해 POST 데이터를 외부 API에 전송합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-e1d86659-c437-4c1a-aeda-20a387ccc075"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-71963ede-e711-46f4-922f-283d832117bd">6 : 입력 스트림을 이용하여 외부 API의 응답을 읽어들입니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-cd105220-9823-4660-b92b-89577b92245c"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-fcc8a78e-afb4-4886-b453-770c5563ed15">결과적으로 HTTPS와 POST 요청을 통해 중간에 데이터 변조, 노출을 방지하며 안전하게 외부 API를 호출하였습니다.</span></p></li></ul><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-a3ff9dd7-e27f-499f-bea2-36cd5b3ae6f7"><span style="color:#0d0d0d;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-28d5d1b9-8870-4a86-83c6-bf1c892f1795">​</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-dbce5597-4c03-4d1c-a026-a826d8e5153d">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-a27d810c-3e5d-4357-9e19-f5fdf02c7e9e"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-e2a1d224-2328-4cc7-825e-0c8765fd550e">위험한 API 함수</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-e2c3fda8-70ee-43e0-ad11-bb2d8ab58f92">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><ol class="se-text-list se-text-list-type-decimal"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-525994a6-711a-44cb-85f6-c7f43178e393"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-6ba518fa-e175-45a7-917a-f9526ec325ed"><b>인증 및 권한 부여 관련 함수</b></span></p><ul class="se-text-list se-text-list-type-bullet-circle"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-5e34e066-3a40-4931-92ed-3285bd45ae1e"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-c982f7a5-d349-4053-ad1b-9c2c4c259f64">authenticateUser(username, password): 사용자 인증을 위해 평문으로 사용자 이름과 암호를 전송하며, 암호화되지 않은 상태로 저장되어 있을 수 있습니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-0919c1c5-1355-466f-b35a-5f6dee1bd73f"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-81cd48ed-cdfe-4e67-a4da-df5f5569582a">grantAdminPrivileges(user): 적절한 권한 검사 없이 사용자에게 관리자 권한을 부여하는 함수입니다.</span></p></li></ul></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-efe4d392-b03f-4be6-9bca-8c4bba79a92d"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-95ae97ba-9c49-46e6-b8bf-a4538e8d9d5b"><b>입력 검증 관련 함수:</b></span></p><ul class="se-text-list se-text-list-type-bullet-circle"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-abd4bdd0-7a38-4aa1-ba25-80fd00e5fae2"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-8dc41a7d-a7fd-4e92-ba70-157e0de975f3">executeSQLQuery(query): 사용자 입력을 그대로 SQL 쿼리에 삽입하여 실행하는 함수로, SQL 삽입 공격에 취약합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-94f45395-ec1b-4b0f-a018-d19874c2a834"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-edf8db7a-6608-458d-83f9-8ef24b83f0ec">loadFile(filePath): 사용자로부터 입력받은 파일 경로를 그대로 사용하여 파일을 로드하며, 경로 조작 공격에 취약합니다.</span></p></li></ul></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-9d3a3fbf-7687-4082-ac9d-b1bda3cc6a06"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-fc8f1792-3eef-4208-bd35-e3ca75655987"><b>파일 시스템 관련 함수:</b></span></p><ul class="se-text-list se-text-list-type-bullet-circle"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-0c714325-3333-4593-b1bb-bbf1612b21a5"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-f0f0bee7-e418-49bb-9db2-0779f345c2f3">writeToFile(data, filePath): 사용자 입력을 그대로 파일에 쓰는 함수로, 경로 조작 공격이 가능합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-924b01d3-17dc-494a-bfcb-56dc4bf8bdec"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-55169db9-3675-4af9-8009-f9ce4404c1b6">deleteFile(filePath): 적절한 권한 검사 없이 파일을 삭제하는 함수로, 보안 문제를 초래할 수 있습니다.</span></p></li></ul></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-67951c5f-b20f-4b6c-a9a2-fe922d55512a"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-56237ceb-b304-4efc-8341-3eab35a5b487"><b>네트워크 통신 함수:</b></span></p><ul class="se-text-list se-text-list-type-bullet-circle"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-a24aeb0e-eff0-4e37-9653-9e55bdd771b6"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-4a534f0d-87f6-4946-9f5b-405d27c484cc">sendDataToServer(data, serverURL): 암호화되지 않은 데이터를 서버로 전송하는 함수로, 중간자 공격에 취약합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-d0e01834-5efb-4473-ab9e-e188bb48d802"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-c3781a3f-8633-48bc-9896-c3bb5fea0c45">downloadFileFromURL(fileURL): 적절한 검증 없이 원격 파일을 다운로드하는 함수로, 악성코드 실행에 이용될 수 있습니다.</span></p></li></ul></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-9b10176c-5710-415e-a063-22edbbabadfb"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-01b3dd93-2d7e-4a70-a9a6-e5d5412074d1"><b>데이터베이스 접근 함수:</b></span></p><ul class="se-text-list se-text-list-type-bullet-circle"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-0211894f-8680-4dd3-8f80-e90419f5f192"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-8c9de11b-a5ad-476b-ba76-1d07ee5b7b12">queryDatabase(query): 사용자 입력을 그대로 SQL 쿼리에 삽입하여 실행하는 함수로, SQL 삽입 공격에 취약합니다.</span></p></li><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-8d238ece-47b7-4e9b-af81-e0fd46e851fb"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-8df122ba-1dac-4037-9639-3a27fc2380e0">executeStoredProcedure(procedureName, parameters): 적절한 검증 없이 저장 프로시저(Stored Procedure)를 실행하는 함수로, 보안 문제를 초래할 수 있습니다.</span></p></li></ul></li></ol><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-1df24a31-83af-4d83-988f-bedb48ae21bd"><span style="color:#0d0d0d;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-18f9c731-d1ae-4c75-a822-771fac985fa0">​</span></p><ul class="se-text-list se-text-list-type-bullet-disc"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-be925ef1-8324-4c51-b538-4044558eb89f"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-c25a77f5-4ea6-4325-9ac6-ff33570a604a">이 밖에도 무수히 많은 위험한 API 함수들이 존재합니다. API를 사용하기 전에 해당 API가 취약한지 OWASP, CWE, SANS 등의 사이트에서 확인해 볼 수 있습니다. 대체할 수 있는 함수들 또한 알려주고 있으니 많이 참조하시면 좋겠습니다.</span></p></li></ul><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-horizontalLine se-l-line1" id="SE-ab2b93d7-44a8-4ce6-b90c-fcc41841f32e">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-horizontalLine se-l-line1 se-section-align-">
+                            <div class="se-module se-module-horizontalLine">
+                                <hr class="se-hr" />
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-text se-l-default" id="SE-ae4d4247-204b-4b48-b789-5132d080572a">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-72f16217-64fb-433c-a23b-822a2f0cb693"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-2f36be3d-3672-49ad-8471-33ed76e888b9"> 이번 취약한 API 사용을 마무리하며, 소프트웨어 개발보안 가이드 49개 항목을 모두 살펴보았습니다. 49개 항목 모두 개발하는 데 있어 소프트웨어가 안전하고 신뢰할 수 있도록 도와주는 소중한 자원입니다. 보안 취약점을 사전에 인지하고 적절히 대응함으로써, 우리는 보다 안전한 디지털 환경을 만들어갈 수 있습니다.</span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-5dc1c26a-3adb-44bb-b8f5-9b1cf4ccd7b1"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-b05e5274-6c5c-4cf0-9fed-c72dff3b1de0"> (주)보안클라우드는 항상 고객의 안전과 신뢰를 최우선으로 여기며, 보안에 대한 지속적인 투자와 노력을 기울이고 있습니다. 우리는 보다 안전하고 신뢰할 수 있는 소프트웨어를 제공하기 위해 끊임없이 노력할 것입니다.</span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-0b513246-7f52-477d-8b00-8875f5bb1981"><span style="color:#0d0d0d;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-448d5516-f264-4d5e-b447-f19fd5c47f50">​</span></p><!-- } SE-TEXT --><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-ba9fc8de-83e3-4e06-88ec-5442b4531726"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic se-weight-unset se-style-unset " id="SE-b0883227-7dbc-421d-bb76-863bae4a8fa3">감사합니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>    </div>
+</div>
+						</div>

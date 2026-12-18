@@ -1,0 +1,204 @@
+<!-- _BLOG_CONTENTS_HEADER_TAIL -->
+    <!-- SE_DOC_HEADER_END -->
+    <div class="se-main-container">
+                <div class="se-component se-text se-l-default" id="SE-3a555983-3048-4fa1-b4d4-68a4d683c306">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align-left " style="line-height:1.8;" id="SE-fbe5fa4e-0d0a-4f61-a1b1-e8bae56177c2"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs-fs15 se-ff-nanumbarungothic  se-style-unset " id="SE-f382ca1e-e446-4306-a8d4-68783ad46c12"> 안녕하세요, (주)보안클라우드입니다. 오늘은 지난 포스팅에 이어서 소프트웨어 보안약점 기준 49개 항목 중 &quot;</span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-79826782-2e79-4e05-b724-1812335c29e3">Private 배열에 Public 데이터 할당</span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs-fs15 se-ff-nanumbarungothic  se-style-unset " id="SE-244612c0-7f57-4746-a684-99ef28bde2a1">&quot;라는 항목에 대해 말씀드릴까 합니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-75759df6-ac88-4190-b90b-2a315f385b5a">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-50690fe1-d9ca-4a0e-9d06-528ac8fe8fc0"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-23f5ac87-b3d9-48b2-93c8-f666dd22c134">Private 배열에 Public 데이터 할당이란?</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-1cc22177-ce09-4178-9006-d6e79ed36ea2">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-a5f2afa2-1b0a-40b6-90bc-0f6033772ec1"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-bd05d8be-1dc6-4140-8362-f200c4912bf9"> Private 배열에 Public 데이터를 할당하는 행위는 객체의 캡슐화 원칙을 위배하며, 데이터의 무결성과 보안성을 해칠 수 있습니다. 이 취약점은 객체의 Private 데이터가 외부에서 전달된 데이터의 참조가 되어버리는 상황을 말하며, 데이터가 예상치 못한 방식으로 변경될 수 있음을 의미합니다. 또한, Private 배열에 민감한 정보가 저장되어 있을 때 해당 배열을 Public 메소드를 통해 외부로 노출시킬 경우, 중요한 데이터가 유출되거나 조작될 수 있으며, 애플리케이션의 보안성이 크게 약화될 수 있습니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-270e4539-29f9-47c5-9c55-cda03ddce51e">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c8ea48cd-41fc-4c98-8153-ae5e1461e707"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-5247cf4b-128f-4f76-8447-742d410ad3eb">공격 메커니즘</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-04537c59-88b3-448e-8fc6-712fe982d1dc">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-14636343-ca1a-4deb-927c-3c5730acebb1"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-3beb5d49-02b0-42c7-bba4-33683a84512e"> Private 배열에 Public 데이터 할당 취약점의 공격 메커니즘은 주로 다음과 같습니다.</span></p><ol class="se-text-list se-text-list-type-decimal"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-98759a37-e0fc-4aee-94f6-607b9a331a3d"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-750ae3ab-d1d0-4004-88bf-438ed064ada1"><b>Public 메소드의 인자를 Private 배열에 저장</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-61396bfb-9d42-4aba-ab2f-bcf25eab36d4">: Public으로 선언된 메소드의 인자가 Private으로 선언된 배열에 저장될 때, 외부에서 Private 배열에 접근하고 수정하여 객체 속성을 변경할 수 있습니다.</span></p></li></ol><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-32c09ba6-0e0a-4520-8b15-70acdbb89601"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-3885018c-36ca-4638-981b-eb984d8e8935"> Private 배열에 Public 데이터 할당 취약점은 객체의 캡슐화를 해치고, 객체의 안전성을 위협할 수 있습니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-586d1c43-b577-4cd7-b2b2-afea1338c801">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-f71f0cf8-43bc-4bd0-a121-0c0d26fc6854"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-e0eb0126-58d8-4fcb-b51b-dd85e1240b66">취약한 웹 애플리케이션의 예</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-790f35bc-656f-4310-9999-c9ce6172e639">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-042cc5df-7565-4008-b044-0cff8b9b5eb6"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-4ae33559-b9c4-450e-8da2-1d3252e49e76"> 다음 코드는 Private 배열에 Public 데이터를 할당하고, 이 Private 배열을 반환하는 메소드를 포함하는 예제 코드입니다. 이 코드는 객체의 캡슐화 원칙을 위반하며, 외부에서 객체의 내부 상태를 변경할 수 있는 취약점이 존재합니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-code se-l-code_black" id="SE-501e55e2-e1cc-480b-be93-081a5edf49a4">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-code se-l-code_black">
+                            <div class="se-module se-module-code se-fs-fs13">
+                                <div class="se-code-source">
+                                    <div class="__se_code_view language-javascript">// Private 배열에 Public 데이터 할당
+public void setPrivateData(String[] data) {
+    this.privateData &#x3D; data;
+}
+
+// Private 배열 반환
+public String[] getPrivateData() {
+    return privateData;
+}
+
+public static void main(String[] args) {
+    VulnerableExample example &#x3D; new VulnerableExample();
+
+    // Public 데이터
+    String[] publicData &#x3D; {&quot;public1&quot;, &quot;public2&quot;, &quot;public3&quot;};
+
+    // Private 배열에 Public 데이터 할당
+    example.setPrivateData(publicData);
+
+    // Private 배열 반환
+    String[] retrievedData &#x3D; example.getPrivateData();
+
+    // Private 배열에 할당된 데이터 출력
+    for (String data : retrievedData) {
+        System.out.println(data);
+    }
+}
+</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script type="text/data" class="__se_module_data" data-module='{"type":"v2_code", "id" : "SE-501e55e2-e1cc-480b-be93-081a5edf49a4"}'></script>
+                </div>                <div class="se-component se-text se-l-default" id="SE-f43a430d-cdf4-4eba-8d53-7310231a5e8b">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c8998a7d-95ab-4a80-a88e-501c72076c4e"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-2379c53c-be15-4e56-8f72-27ebab6fc056"> 위의 코드에서는 </span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-d8696859-409b-4378-a038-394c66dbe79b"><b>setPrivateData</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-184ae556-95f6-48a4-8697-da738534c2e7"> 메소드를 통해 Private 배열에 Public 데이터를 할당하고, </span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-4b22e528-5f44-4c54-90eb-02fa945e1576"><b>getPrivateData</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-e31e4aa5-cee6-4772-b6fb-d23b831e078e"> 메소드를 통해 Private 배열을 반환합니다. 이렇게 되면 외부에서 Public 데이터에 접근하여 Private 배열의 데이터를 읽거나 수정할 수 있습니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-quotation se-l-quotation_line" id="SE-cb591ec7-d5da-48e6-9d35-6ac7686b0845">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-quotation se-l-quotation_line">
+                            <blockquote class="se-quotation-container">
+                                <div class="se-module se-module-text se-quote"><!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-80dc9806-4dae-4f15-a3a6-96e925eea18f"><span style="color:#0d0d0d;" class="se-fs-fs28 se-ff-   " id="SE-d28b537e-444c-402b-afb3-345330dd4d84">시큐어코딩 적용 방법</span></p><!-- } SE-TEXT --></div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-component se-text se-l-default" id="SE-6e38e6da-780b-4f07-a52f-7fcf054d47be">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-baa8ee13-e2d4-40bc-9fc6-9faa12251c28"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-82b1004d-8acf-441b-9a0e-0498e9eb8fb5"> Private 배열에 Public 데이터 할당으로 발생할 수 있는 취약점을 보안하기 위해 다음과 같은 방법을 사용할 수 있습니다.</span></p><ol class="se-text-list se-text-list-type-decimal"><li class="se-text-list-item" ><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-814fd8ed-a8f1-4ea2-ab66-78c9945d8e47"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-cc502a0d-c7ee-4f82-8013-29166dd06f0a"><b>데이터 복사</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-d5d952cb-266d-47d3-9662-9540b1dcbfdc">: clone() 메소드, Arrays.copyOf 메소드 등을 사용하여 원본 배열과는 독립적인 배열을 생성함으로써 Private 변수와 객체 속성에 대한 의도치 않은 수정을 방지합니다.</span></p></li></ol><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-60b0e09a-e1b9-4aea-8b4b-392c7f0b7354"><span style="color:#0d0d0d;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-aa80d92e-d004-4eba-a10d-1bb733b607a0">​</span></p><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-d3fdc8aa-3f06-4e08-a38c-1854b95363d3"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-a8bc2f40-c9e7-451e-97dc-d1ebc0f5239e"> 이러한 방어 방법은 객체의 캡슐화를 유지하고, 외부로부터의 무단 접근이나 수정을 방지하여 객체의 안전성을 보호하는 데 중요한 역할을 합니다.</span></p><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-274f62d8-3617-4d19-893e-92537b308533"><span style="color:#0d0d0d;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-54896678-6d81-4b42-b335-f278600a401b">​</span></p><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-dd46e804-70f5-477c-95e3-212a409a1487"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-a3680d9a-2bb5-4683-a246-048baa34c965"> 다음 코드는 Arrays.copyOf 메소드를 사용하여 데이터를 Private 배열에 할당하거나 반환할 때 깊은 복사(Deep copy)를 수행하는 코드입니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-code se-l-code_black" id="SE-4a388dd3-1bec-4f28-ac57-260897833dea">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-code se-l-code_black">
+                            <div class="se-module se-module-code se-fs-fs13">
+                                <div class="se-code-source">
+                                    <div class="__se_code_view language-javascript">import java.util.Arrays;
+
+public class SecureExample {
+    private String[] privateData;
+
+    // Private 배열에 복사된 데이터 할당
+    public void setPrivateData(String[] data) {
+        if (data !&#x3D; null) {
+            this.privateData &#x3D; Arrays.copyOf(data, data.length);
+        } else {
+            this.privateData &#x3D; null;
+        }
+    }
+
+    // Private 배열의 복사본 반환
+    public String[] getPrivateData() {
+        if (privateData !&#x3D; null) {
+            return Arrays.copyOf(privateData, privateData.length);
+        } else {
+            return null;
+        }
+    }
+
+    public static void main(String[] args) {
+        SecureExample example &#x3D; new SecureExample();
+
+        // Public 데이터
+        String[] publicData &#x3D; {&quot;public1&quot;, &quot;public2&quot;, &quot;public3&quot;};
+
+        // Private 배열에 복사된 Public 데이터 할당
+        example.setPrivateData(publicData);
+
+        // Private 배열의 복사본 반환
+        String[] retrievedData &#x3D; example.getPrivateData();
+
+        // Private 배열에 할당된 데이터 출력
+        for (String data : retrievedData) {
+            System.out.println(data);
+        }
+    }
+}
+</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script type="text/data" class="__se_module_data" data-module='{"type":"v2_code", "id" : "SE-4a388dd3-1bec-4f28-ac57-260897833dea"}'></script>
+                </div>                <div class="se-component se-text se-l-default" id="SE-aabfc71b-1251-4beb-a22b-8e6fe5e62cc2">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-c4ece305-bd81-4f2d-a067-6ce6156ef832"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-d011a078-a187-43db-8c93-59ebf14aa9e3"> </span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-6b691c52-f8fd-406b-8a91-7d2fa1af7cfd"><b>Arrays.copyOf</b></span><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-eb74c029-6fba-40ac-99ca-c0d0ce9d5c79"> 메소드를 사용하여 배열의 참조가 아닌 실제 값을 복사함으로써, 원본 배열과 독립적인 새 배열을 만듭니다. 이 과정을 깊은 복사라고 하며, 이를 통해 private 배열에 public 데이터를 할당하고, private 배열을 반환할 때도 깊은 복사를 사용함으로써 캡슐화를 유지하고 외부에서 객체의 내부 상태를 변경할 수 없도록 합니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-horizontalLine se-l-line1" id="SE-466c0d78-160d-4f93-8718-0b587c1b81bb">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-horizontalLine se-l-line1 se-section-align-center">
+                            <div class="se-module se-module-horizontalLine">
+                                <hr class="se-hr" />
+                            </div>
+                        </div>
+                    </div>
+                </div>                <div class="se-component se-text se-l-default" id="SE-b5cdfe80-405d-4f6f-891c-4bd3e7309bf5">
+                    <div class="se-component-content">
+                        <div class="se-section se-section-text se-l-default">
+                            <div class="se-module se-module-text">
+                                    <!-- SE-TEXT { --><p class="se-text-paragraph se-text-paragraph-align- " style="" id="SE-ecfec788-fead-456b-b0b1-35655accdb2b"><span style="color:#0d0d0d;background-color:#ffffff;" class="se-fs- se-ff-nanumbarungothic  se-style-unset " id="SE-2f63900f-763e-4aec-8357-d9f986f8034a"> 지난 포스팅에서 다룬 Public 메소드 부터 반환된 Private 배열 취약점과 이번 포스팅에서 살펴본 Private 배열에 Public 데이터 할당 취약점은 Java 개발 시 주의해야 할 중요한 보안 이슈들입니다. 두 취약점은 비슷하지만 공통적으로 중요한 것은 데이터의 무결성과 객체의 캡슐화를 유지하는 것입니다. Public 메소드를 통해 Private 배열을 다룰 때는 항상 복사본을 반환하는 방식을 고려해야 하며, Public 데이터를 Private 배열에 할당할 때는 데이터의 유효성 검증과 배열의 경계 체크가 필수적입니다.</span></p><!-- } SE-TEXT -->
+                            </div>
+                        </div>
+                    </div>
+                </div>    </div>
+</div>
+						</div>
