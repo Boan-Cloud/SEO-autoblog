@@ -30,9 +30,10 @@ def generate_cli(prompt):
     for key in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
         env.pop(key, None)
     command = [
-        find_claude(), "-p",
-        "--output-format", "stream-json", "--verbose",
-        "--allowedTools", "WebSearch", "WebFetch",
+    find_claude(), "-p",
+    "--model", "claude-sonnet-5-5",
+    "--output-format", "stream-json", "--verbose",
+    "--allowedTools", "WebSearch", "WebFetch",
     ]
     yield {"type": "status", "message": "Claude Code 시작 중"}
     process = subprocess.Popen(
