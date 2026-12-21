@@ -88,14 +88,51 @@
   #log:empty::before { content: "원고 생성을 누르면 Claude의 작업이 여기에 실시간으로 표시됩니다."; color: #7d8aa3; }
   footer { color: var(--muted); font-size: 12px; padding: 8px 0 24px; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } nav { display: none; } }
+  #start { position: fixed; inset: 0; z-index: 100; background: rgba(11,22,40,.92); display: flex; align-items: center; justify-content: center; }
+  #start.hidden, .layout.locked { display: none; }
+  .start-box { background: #fff; border-radius: 8px; padding: 28px 32px; width: min(560px, 92vw); border-top: 4px solid var(--gold); }
+  .start-box h2 { margin: 0 0 4px; font-size: 18px; }
+  .start-box > p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tab { border: 2px solid var(--line); border-radius: 6px; padding: 16px; text-align: left; background: #fff; cursor: pointer; font: 14px "Malgun Gothic", sans-serif; }
+  .tab b { display: block; font-size: 15px; margin-bottom: 6px; color: var(--text); }
+  .tab span { color: var(--muted); font-size: 12.5px; }
+  .tab:hover:not(:disabled) { border-color: var(--gold); }
+  .tab:disabled { cursor: not-allowed; background: #f3f5f8; opacity: .75; }
+  .tab:disabled b::after { content: " · 사용 불가"; color: #c0392b; font-size: 12px; font-weight: 600; }
+  #start-msg { margin-top: 14px; font-size: 13px; min-height: 20px; }
+  #start-msg.err { color: #c0392b; }
+  button.cms { background: #fff; border-color: #c0392b; color: #c0392b; }
+  button.cms:hover:not(:disabled) { background: #c0392b; color: #fff; border-color: #c0392b; }
+  #toasts { position: fixed; right: 20px; bottom: 20px; z-index: 120; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .toast { display: flex; align-items: center; gap: 12px; max-width: min(460px, 92vw); padding: 12px 16px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 13.5px; box-shadow: 0 6px 20px rgba(0,0,0,.25); border-left: 4px solid var(--gold); animation: slide .2s ease-out; }
+  .toast.ok { border-left-color: #2ecc71; }
+  .toast.warn { border-left-color: var(--gold); }
+  .toast.err { border-left-color: #e74c3c; }
+  .toast a { color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .toast button { background: var(--gold); border: 0; border-radius: 4px; padding: 5px 10px; font: 600 12px "Malgun Gothic", sans-serif; cursor: pointer; white-space: nowrap; }
+  .toast button.x { background: none; color: #aeb8c9; font-size: 16px; padding: 0 2px; }
+  @keyframes slide { from { transform: translateY(12px); opacity: 0; } }
+  #channel { margin-left: 10px; color: var(--gold); cursor: pointer; font-size: 12px; text-decoration: underline; }
 </style>
 </head>
 <body>
 <header>
   <img src="/logo.png" alt="BOANCLOUD">
-  <div class="sys"><b>보안 콘텐츠 작성 시스템</b><span class="badge" id="backend">INTERNAL</span></div>
+  <div class="sys"><b>보안 콘텐츠 작성 시스템</b><span class="badge" id="backend">INTERNAL</span><a id="channel" title="채널 다시 선택"></a></div>
 </header>
-<div class="layout">
+<div id="start">
+  <div class="start-box">
+    <h2>작업할 채널을 선택하세요</h2>
+    <p>접속 계정은 이 PC의 .env에서 읽습니다. 화면에는 표시하지 않습니다.</p>
+    <div class="tabs">
+      <button class="tab" data-target="blog" disabled><b>네이버 블로그 (blog)</b><span>확인 중…</span></button>
+      <button class="tab" data-target="pogo" disabled><b>CMS 접속 (pogo)</b><span>확인 중…</span></button>
+    </div>
+    <div id="start-msg"></div>
+  </div>
+</div>
+<div class="layout locked">
 <nav>
   <h3>Drafts</h3>
   <div id="drafts"></div>
@@ -140,6 +177,7 @@
       <button id="save" class="btn primary">저장</button>
       <button id="copy" class="btn">마크다운 복사</button>
       <button id="recheck" class="btn">규칙 다시 점검</button>
+      <button id="cms" class="btn cms" title="CMS(pogo)에 새 글을 실제로 추가합니다. 저장 버튼과는 별개입니다.">CMS에 올리기</button>
     </div>
   </section>
 
@@ -156,6 +194,7 @@
   <footer>© BOANCLOUD · 내부용 도구 (127.0.0.1)</footer>
 </main>
 </div>
+<div id="toasts"></div>
 <script>
 const $ = id => document.getElementById(id);
 const headers = { "Content-Type": "application/json", "X-Autoblog": "1" };
@@ -316,8 +355,122 @@ $("copy").onclick = async () => {
 
 $("recheck").onclick = async () => showIssues(await call("/api/check", { text: $("draft").value, template: $("template").value }));
 
+// ---- CMS에 올리기: '저장'(drafts 파일 저장)과 별개입니다. 누르면 바로 올라가고 결과는 토스트로 알립니다. ----
+let selectedTarget = null;   // 시작 화면에서 고른 채널
+let cmsBusy = false;
+
+function toast(message, kind = "info", opts = {}) {
+  const el = document.createElement("div");
+  el.className = `toast ${kind}`;
+  el.append(Object.assign(document.createElement("span"), { textContent: message }));
+  if (opts.link) el.append(Object.assign(document.createElement("a"), { href: opts.link.href, target: "_blank", rel: "noopener", textContent: opts.link.text }));
+  if (opts.action) el.append(Object.assign(document.createElement("button"), { textContent: opts.action.text, onclick: () => { el.remove(); opts.action.run(); } }));
+  el.append(Object.assign(document.createElement("button"), { className: "x", textContent: "×", title: "닫기", onclick: () => el.remove() }));
+  $("toasts").append(el);
+  if (!opts.sticky) setTimeout(() => el.remove(), opts.ms || 6000);
+  return el;
+}
+
+async function cmsUpload(force, onStep) {
+  const res = await fetch("/api/cms/submit", {
+    method: "POST", headers,
+    body: JSON.stringify({ text: $("draft").value, template: $("template").value, force, draft_name: $("name").value.trim() || null }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    const d = data.detail;
+    if (d && d.code === "duplicate") throw Object.assign(new Error(d.message), { duplicate: d.entry });
+    throw new Error(typeof d === "string" ? d : (d && d.message) || "요청을 확인하세요.");
+  }
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += value;
+    const lines = buffer.split("\n");
+    buffer = lines.pop();
+    for (const line of lines.filter(Boolean)) {
+      const ev = JSON.parse(line);
+      if (ev.type === "error") throw new Error(ev.message);
+      if (ev.type === "cms" && onStep) onStep(ev.detail);
+      if (ev.type === "cms_done") return ev;
+    }
+  }
+  throw new Error("결과를 받지 못했습니다. CMS 목록에서 글이 생겼는지 확인하세요.");
+}
+
+async function startCmsUpload(force) {
+  if (cmsBusy) return;
+  cmsBusy = true;
+  $("cms").disabled = true;
+  const pending = toast("CMS에 올리는 중입니다… (제목 작성 포함 1분 안팎)", "info", { sticky: true });
+  try {
+    const r = await cmsUpload(force, detail => { pending.firstChild.textContent = `CMS에 올리는 중… ${detail}`; });
+    pending.remove();
+    const notes = [];
+    if (r.issues) notes.push(`규칙 점검 ${r.issues}건 남음`);
+    if (r.mismatch && r.mismatch.length) notes.push(`저장된 값 불일치: ${r.mismatch.join(", ")}`);
+    toast(`CMS에 올렸습니다 · ${r.post_id}번 글 · ${r.title_temp ? "제목을 짓지 못해 임시 제목입니다(CMS에서 수정): " : "제목: "}${r.title}` + (notes.length ? ` · ${notes.join(" · ")}` : ""),
+          notes.length ? "warn" : "ok", { link: { href: r.url, text: "수정 화면 열기" }, ms: 20000 });
+    if (current === "save") { finishStep("save"); log(`CMS ${r.post_id}번 글로 추가 완료`, "save"); }
+  } catch (e) {
+    pending.remove();
+    if (e.duplicate) {
+      const en = e.duplicate;
+      const when = en.status === "saved" ? `${en.post_id}번 글로 ${en.time}에 올림` : `${en.time}에 올리다 결과를 확인하지 못함. CMS 목록을 먼저 확인하세요`;
+      toast(`같은 본문을 이미 올렸습니다: ${when}`, "warn", { action: { text: "그래도 올리기", run: () => startCmsUpload(true) }, ms: 20000 });
+    } else {
+      toast(e.message, "err", { ms: 12000 });
+    }
+  }
+  cmsBusy = false;
+  $("cms").disabled = false;
+}
+
+$("cms").onclick = () => {
+  if ($("draft").value.trim().length < 10) return toast("올릴 원고가 없습니다.", "err");
+  if (selectedTarget !== "pogo") return toast("CMS 접속(pogo) 채널을 선택해야 올릴 수 있습니다.", "err");
+  startCmsUpload(false);
+};
+
 loadList();
 call("/api/backend").then(b => { $("backend").textContent = b.label; });
+
+// 시작 화면: 매번 채널(탭)을 고른 뒤 작업 화면이 열립니다.
+async function openStart() {
+  selectedTarget = null;  // 채널을 다시 고르기 전에는 CMS에 올릴 수 없습니다.
+  $("start").classList.remove("hidden");
+  document.querySelector(".layout").classList.add("locked");
+  $("start-msg").textContent = "";
+  const targets = await call("/api/targets");
+  document.querySelectorAll(".tab").forEach(tab => {
+    const t = targets[tab.dataset.target];
+    tab.disabled = !t.enabled;
+    tab.querySelector("span").textContent = t.enabled ? "선택하면 접속을 확인한 뒤 작업 화면을 엽니다." : t.reason;
+  });
+}
+
+document.querySelectorAll(".tab").forEach(tab => tab.onclick = async () => {
+  const target = tab.dataset.target;
+  const msg = $("start-msg");
+  document.querySelectorAll(".tab").forEach(t => t.disabled = true);
+  msg.className = ""; msg.textContent = "접속 확인 중… (최대 30초)";
+  try {
+    const r = await call(`/api/targets/${target}/check`, {});
+    msg.textContent = `접속 확인: ${r.title}`;
+    selectedTarget = target;
+    $("channel").textContent = `채널: ${tab.querySelector("b").textContent} · 변경`;
+    $("start").classList.add("hidden");
+    document.querySelector(".layout").classList.remove("locked");
+  } catch (e) {
+    msg.className = "err"; msg.textContent = e.message;
+    await openStart();
+    msg.className = "err"; msg.textContent = e.message;
+  }
+});
+$("channel").onclick = openStart;
+openStart();
 </script>
 </body>
 </html>
